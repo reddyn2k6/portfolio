@@ -4,16 +4,16 @@
 
 @layer base {
   :root {
-    --bg-main: #090a0f;
-    --bg-subtle: #0d0f17;
-    --bg-surface: #131722;
-    --bg-surface-hover: #181e2c;
+    --bg-main: #030514;
+    --bg-subtle: #090b1c;
+    --bg-surface: #111326;
+    --bg-surface-hover: #1a1d36;
     --border-color: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(56, 189, 248, 0.3);
-    --accent-primary: #38bdf8;
+    --border-hover: rgba(168, 85, 247, 0.3);
+    --accent-primary: #6366f1;
     --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
   }
 
   html {
@@ -24,56 +24,64 @@
   body {
     background-color: var(--bg-main);
     color: var(--text-primary);
-    background-image: 
-      radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.04) 0%, transparent 60%),
-      radial-gradient(circle at 100% 40%, rgba(99, 102, 241, 0.03) 0%, transparent 40%),
-      radial-gradient(circle at 0% 80%, rgba(6, 182, 212, 0.03) 0%, transparent 40%);
-    background-attachment: fixed;
   }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #090a0f;
+    background: #030514;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #1e1b4b;
     border-radius: 4px;
-    border: 2px solid #090a0f;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #3730a3;
   }
 }
 
 @layer utilities {
   .bg-grid-pattern {
-    background-size: 32px 32px;
+    background-size: 40px 40px;
     background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
   }
 
   .bg-dots-pattern {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-slate-200 to-sky-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 via-purple-300 to-fuchsia-300;
   }
 
   .text-gradient-accent {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400;
   }
 
   .border-glow {
-    box-shadow: 0 0 15px -3px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.3);
+  }
+
+  .glass-card {
+    @apply bg-background-surface/40 backdrop-blur-md border border-white/5 shadow-glass transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply border-primary-500/30 shadow-card-hover bg-background-surface/60 -translate-y-1.5 scale-[1.01];
+  }
+
+  .glass-panel {
+    @apply bg-[#090b1c]/60 backdrop-blur-xl border border-white/10;
   }
 }

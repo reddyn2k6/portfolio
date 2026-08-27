@@ -13,10 +13,10 @@ function ProjectCard({ project, isFeatured }) {
 
   return (
     <div
-      className={`rounded-xl border flex flex-col transition-colors ${
+      className={`glass-card rounded-xl flex flex-col ${
         isFeatured
-          ? "border-sky-500/25 bg-[#0d1220]/90 lg:col-span-3"
-          : "border-slate-800/60 bg-[#111422]/80 hover:border-slate-700/80"
+          ? "border-indigo-500/30 bg-background-surfaceHover lg:col-span-3 shadow-glow-sm"
+          : "border-white/5 bg-background-surface/60 hover:border-indigo-500/30"
       }`}
     >
       <div className={`p-6 flex flex-col flex-1 ${isFeatured ? "sm:p-8" : ""}`}>

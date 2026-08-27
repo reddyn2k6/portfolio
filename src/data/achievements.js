@@ -10,6 +10,10 @@ export const achievements = [
     icon: "TrendingUp",
     highlight: true,
     badge: "Rating 1820",
+    progressWidth: 85,
+    targetValue: 1820,
+    valueSuffix: " ELO",
+    progressLabel: "Global Rating"
   },
   {
     id: "problems-solved",
@@ -19,6 +23,10 @@ export const achievements = [
     icon: "CheckCircle2",
     highlight: true,
     badge: "900+ Problems",
+    progressWidth: 90,
+    targetValue: 900,
+    valueSuffix: "+",
+    progressLabel: "Total Solved"
   },
   {
     id: "cpp-hacker-rank",
@@ -28,6 +36,10 @@ export const achievements = [
     icon: "Star",
     highlight: false,
     badge: "5 Stars",
+    progressWidth: 100,
+    targetValue: 5,
+    valueSuffix: " Stars",
+    progressLabel: "Proficiency"
   },
   {
     id: "jee-mains",
@@ -37,5 +49,9 @@ export const achievements = [
     icon: "Award",
     highlight: false,
     badge: "Top 0.95%",
+    progressWidth: 99,
+    targetValue: 99.05,
+    valueSuffix: " %ile",
+    progressLabel: "All India Rank"
   },
 ];
