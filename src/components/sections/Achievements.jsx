@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { TrendingUp, CheckCircle2, Star, Award } from "lucide-react";
+import { TrendingUp, CheckCircle2, Star, Award, ExternalLink, Globe, ArrowRight } from "lucide-react";
 import { SectionWrapper } from "../layout/SectionWrapper";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Badge } from "../ui/Badge";
@@ -71,16 +71,61 @@ function ProgressBar({ progressWidth, targetValue, valueSuffix, label, highlight
 }
 
 export function Achievements() {
-  const highlighted = achievements.filter((a) => a.highlight);
-  const rest = achievements.filter((a) => !a.highlight);
+  // Separate the IKS website to give it a special banner treatment
+  const iksWebsite = achievements.find((a) => a.id === "iks-website");
+  const highlighted = achievements.filter((a) => a.highlight && a.id !== "iks-website");
+  const rest = achievements.filter((a) => !a.highlight && a.id !== "iks-website");
 
   return (
     <SectionWrapper id="achievements" withDivider>
       <SectionHeading
-        kicker="08 // RECOGNITION"
-        title="Achievements"
-        subtitle="Competitive programming milestones and academic recognitions."
+        kicker="08 // RECOGNITION & IMPACT"
+        title="Achievements & Impact"
+        subtitle="Competitive programming milestones and major development impact."
       />
+
+      {/* Special Impact Banner for IKS Website */}
+      {iksWebsite && (
+        <div className="mb-10 relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-[#111326]/60 backdrop-blur-xl p-8 sm:p-10 group">
+          {/* Animated Background Gradients */}
+          <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none group-hover:bg-cyan-500/20 transition-all duration-700" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none group-hover:bg-indigo-500/20 transition-all duration-700" />
+          
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                  <Globe className="w-6 h-6" />
+                </div>
+                <Badge variant="primary" size="sm" className="bg-cyan-500/10 text-cyan-400 border-cyan-500/20">
+                  {iksWebsite.badge}
+                </Badge>
+              </div>
+              
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-cyan-100 mb-3">
+                {iksWebsite.title}
+              </h3>
+              
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                {iksWebsite.description} I built this platform from the ground up to serve the entire institute community, delivering a high-performance and accessible digital experience.
+              </p>
+            </div>
+            
+            {iksWebsite.link && (
+              <div className="shrink-0 mt-4 md:mt-0">
+                <a
+                  href={iksWebsite.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400 text-cyan-400 font-bold rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:-translate-y-1"
+                >
+                  Visit Platform <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Featured Highlight Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
@@ -107,13 +152,27 @@ export function Achievements() {
                 <p className="text-sm text-slate-400 leading-relaxed flex-grow">
                   {item.description}
                 </p>
-                <ProgressBar 
-                  progressWidth={item.progressWidth} 
-                  targetValue={item.targetValue} 
-                  valueSuffix={item.valueSuffix} 
-                  label={item.progressLabel} 
-                  highlight={true} 
-                />
+                {item.progressLabel && (
+                  <ProgressBar 
+                    progressWidth={item.progressWidth} 
+                    targetValue={item.targetValue} 
+                    valueSuffix={item.valueSuffix} 
+                    label={item.progressLabel} 
+                    highlight={true} 
+                  />
+                )}
+                {item.link && (
+                  <div className="mt-4 pt-4 border-t border-white/5">
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
+                    >
+                      View Link <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           );
@@ -144,13 +203,27 @@ export function Achievements() {
                   </p>
                 </div>
               </div>
-              <ProgressBar 
-                progressWidth={item.progressWidth} 
-                targetValue={item.targetValue} 
-                valueSuffix={item.valueSuffix} 
-                label={item.progressLabel} 
-                highlight={false} 
-              />
+              {item.progressLabel && (
+                <ProgressBar 
+                  progressWidth={item.progressWidth} 
+                  targetValue={item.targetValue} 
+                  valueSuffix={item.valueSuffix} 
+                  label={item.progressLabel} 
+                  highlight={false} 
+                />
+              )}
+              {item.link && (
+                <div className="mt-3 pt-3 border-t border-white/5">
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
+                  >
+                    View Link <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
             </div>
           );
         })}

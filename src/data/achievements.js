@@ -54,4 +54,28 @@ export const achievements = [
     valueSuffix: " %ile",
     progressLabel: "All India Rank"
   },
+  {
+    id: "codechef-rating",
+    title: "CodeChef Rating: 1675 (3-Star)",
+    category: "Competitive Programming",
+    description: "Achieved a CodeChef rating of 1675 (3-Star).",
+    icon: "TrendingUp",
+    highlight: false,
+    badge: "3-Star",
+    progressWidth: 55,
+    targetValue: 1675,
+    valueSuffix: " ELO",
+    progressLabel: "Global Rating",
+    link: "https://www.codechef.com/users/hearty_dog_69"
+  },
+  {
+    id: "iks-website",
+    title: "Developed the official IKS website for NITRR",
+    category: "Web Development",
+    description: "Developed the official IKS website for NIT Raipur (NITRR).",
+    icon: "CheckCircle2",
+    highlight: true,
+    badge: "Official Website",
+    link: "https://iks.nitrr.ac.in/"
+  }
 ];
